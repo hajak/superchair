@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUPER CHAIR — Ken Isaacs (Metric Version)</title>
+<style>
+  :root {
+    --bg: #f5f0e8;
+    --text: #2a2420;
+    --accent: #8b4513;
+    --border: #c4b49a;
+    --card-bg: #fffdf8;
+    --dim: #7a6e5f;
+    --highlight: #fdf6e3;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  /* Header */
+  header {
+    text-align: center;
+    padding: 3rem 0 2rem;
+    border-bottom: 2px solid var(--accent);
+    margin-bottom: 3rem;
+  }
+  header h1 {
+    font-size: 3rem;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.25rem;
+  }
+  header .subtitle {
+    font-size: 0.95rem;
+    color: var(--dim);
+    font-style: italic;
+  }
+  header .metric-badge {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.3rem 1.2rem;
+    border: 1px solid var(--accent);
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  /* Hero image */
+  .hero {
+    margin: 0 -1.5rem 3rem;
+    position: relative;
+    overflow: hidden;
+    background: #1a1a1a;
+    display: flex;
+    justify-content: center;
+  }
+  .hero img {
+    max-width: 100%;
+    max-height: 600px;
+    object-fit: contain;
+  }
+  .hero figcaption {
+    position: absolute;
+    bottom: 0;
+    left: 0; right: 0;
+    padding: 1rem 1.5rem;
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));
+    color: #ccc;
+    font-size: 0.8rem;
+    font-style: italic;
+  }
+
+  /* Sections */
+  h2 {
+    font-size: 1.6rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 3rem 0 1rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 1.8rem 0 0.5rem;
+    color: var(--text);
+  }
+  p { margin: 0.7rem 0; }
+
+  /* Note boxes */
+  .note {
+    background: var(--highlight);
+    border-left: 3px solid var(--accent);
+    padding: 0.8rem 1.2rem;
+    margin: 1.2rem 0;
+    font-size: 0.9rem;
+  }
+  .note strong { color: var(--accent); }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0 1.5rem;
+    font-size: 0.88rem;
+  }
+  thead th {
+    background: var(--accent);
+    color: #fff;
+    text-align: left;
+    padding: 0.5rem 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+  }
+  tbody td {
+    padding: 0.45rem 0.7rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) { background: var(--highlight); }
+
+  /* Spec list */
+  .specs {
+    list-style: none;
+    padding: 0;
+    margin: 0.8rem 0;
+  }
+  .specs li {
+    padding: 0.3rem 0 0.3rem 1.4rem;
+    position: relative;
+  }
+  .specs li::before {
+    content: "\25B8";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+  .specs .dim {
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  /* Figures */
+  figure {
+    margin: 2rem 0;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 0.8rem;
+  }
+  figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  figure.drawing { background: #fff; }
+  figure.photo { background: #111; }
+  figure.photo img { object-fit: contain; max-height: 550px; width: auto; margin: 0 auto; }
+  figcaption {
+    font-size: 0.82rem;
+    color: var(--dim);
+    font-style: italic;
+    padding: 0.6rem 0.3rem 0.2rem;
+    text-align: center;
+  }
+
+  /* Image row */
+  .img-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+  .img-row figure { margin: 0; }
+  .img-row figure img { max-height: 300px; width: auto; margin: 0 auto; }
+
+  /* Dimension cards */
+  .dim-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 1rem 1.2rem;
+    margin: 1rem 0;
+  }
+  .dim-card h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .dim-card .size {
+    font-family: 'Courier New', monospace;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .dim-card .imperial {
+    font-size: 0.8rem;
+    color: var(--dim);
+  }
+
+  /* Separator */
+  hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 2.5rem 0;
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--accent);
+    font-size: 0.82rem;
+    color: var(--dim);
+    text-align: center;
+  }
+  footer a { color: var(--accent); }
+
+  /* Misc list */
+  ul.misc { padding-left: 1.5rem; margin: 0.8rem 0; }
+  ul.misc li { margin: 0.2rem 0; font-size: 0.9rem; }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    body { padding: 1rem; }
+    header h1 { font-size: 2rem; letter-spacing: 0.15em; }
+    .img-row { grid-template-columns: 1fr; }
+    .hero { margin: 0 -1rem 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Super Chair</h1>
+  <div class="subtitle">Ken Isaacs &mdash; "How to Build Your Own Living Structures" (1974), pp. 84&ndash;90</div>
+  <div class="metric-badge">European Metric Version</div>
+</header>
+
+<div class="note">
+  <strong>Metric Conversion Note:</strong> All measurements have been converted from US imperial to metric. Lumber dimensions use nominal US sizes with metric equivalents. Bolt sizes use closest ISO metric equivalents (1/4"-20 &rarr; M6, 5/16" &rarr; 8 mm). Original imperial values are shown in parentheses where precision is critical.
+</div>
+
+<!-- Hero: colour photo of Isaacs in the Superchair -->
+<figure class="photo hero">
+  <img src="superchair-7.png" alt="Ken Isaacs reading in the completed Superchair">
+  <figcaption>Ken Isaacs in the completed Superchair &mdash; a reading chair, lamp, bookshelf, and bed in a single ~120 cm cubic frame.</figcaption>
+</figure>
+
+<!-- Early photos strip -->
+<div class="img-row">
+  <figure class="photo">
+    <img src="superchair-1.png" alt="Superchair front view">
+    <figcaption>Front view &mdash; shelves, lamp, and seat</figcaption>
+  </figure>
+  <figure class="photo">
+    <img src="superchair-2.png" alt="Superchair with extended seat">
+    <figcaption>Seat extended showing hinged back</figcaption>
+  </figure>
+</div>
+<div class="img-row">
+  <figure class="photo">
+    <img src="superchair-3.png" alt="Folding the Superchair into bed mode">
+    <figcaption>Folding into bed position</figcaption>
+  </figure>
+  <figure class="photo">
+    <img src="superchair-4.png" alt="Reading in bed mode">
+    <figcaption>Reclined as a reading bed</figcaption>
+  </figure>
+</div>
+
+<hr>
+
+<!-- CONSTRUCTION -->
+<h2>Superchair Construction</h2>
+
+<h3>Background</h3>
+<p>Isaacs describes the origin of the Superchair: a NYC acquaintance named David, interested in Living Structures and Microhouses, sent him to Leonard, who ran a big bookstore on Fifth Avenue. Leonard was diversifying into selling designed objects and mentioned he could sell a reading light of special design. Isaacs took this as an opportunity and built the prototype Superchair. Leonard sold quite a few, though Isaacs notes his fabrication was "grisly" and prices "astronomic."</p>
+
+<h3>Starting</h3>
+<p>The Superchair is not a structure built of all universal members like some of the others, but the bones do have a high degree of correlated hole patterning &amp; lengths. The clearest way to begin is to cut to length, drill &amp; test-erect the basic twelve-member Matrix. Once you get this you can fabricate the other parts in related groups, bolting them in as you finish them.</p>
+
+<h3>Key Specifications</h3>
+<ul class="specs">
+  <li>All bolt holes: <span class="dim">8 mm diameter</span> (5/16") &mdash; except the four pivot holes</li>
+  <li>Four pivot holes: <span class="dim">6 mm</span> (1/4") for precise hinging without play or slop</li>
+  <li>Two washers between facing 2x2's to cut friction</li>
+  <li>Counterbores: <span class="dim">13 mm deep</span> (1/2") made with a <span class="dim">22 mm speed bit</span> (7/8")</li>
+</ul>
+
+<h3>Cushion</h3>
+<p>The prototype had a foam rubber core, rounded with Dacron fiber &amp; tufted, covered in black leather. Seat and back were separate segments hinged together by a leather strip. Some builders use squared-off foam with simple box covers of vinyl or canvas &mdash; less expensive and works fine.</p>
+
+<hr>
+
+<!-- BONES -->
+<h2>Bones</h2>
+
+<figure class="drawing">
+  <img src="superchair-6.png" alt="BONES &mdash; isometric technical drawing with dimensions">
+  <figcaption>Page 88 &mdash; "BONES" technical drawing showing the twelve-member 2x2 matrix frame and all key dimensions</figcaption>
+</figure>
+
+<h3>Frame Dimensions (from drawing)</h3>
+<ul class="specs">
+  <li>Overall height: <span class="dim">116.8 cm</span> (46")</li>
+  <li>Top section: <span class="dim">34.3 cm</span> (13 1/2")</li>
+  <li>Middle section: <span class="dim">24.8 cm</span> (9 3/4")</li>
+  <li>Lower section: <span class="dim">21 cm</span> (8 1/4")</li>
+  <li>Base/feet: <span class="dim">11.4 cm</span> (4 1/2")</li>
+  <li>Seat/back horizontal: <span class="dim">79.4 cm</span> (31 1/4")</li>
+  <li>Seat depth: <span class="dim">27.3 cm</span> (10 3/4")</li>
+  <li>Back depth: <span class="dim">53.3 cm</span> (21")</li>
+  <li>Right side shelves: <span class="dim">22.9 cm</span> &amp; <span class="dim">45.7 cm</span> (9" &amp; 18")</li>
+  <li>Base footprint: <span class="dim">106.7 cm &times; 106.7 cm</span> (42" &times; 42")</li>
+</ul>
+
+<h3>Considerations</h3>
+<p>Round the long edges of the 2x2's with the fine section of a rasp. Use cap (acorn) nuts as indicated &amp; wherever threaded bolt ends protrude. Always use lock washers on the flat washer (under nut) to keep them tight.</p>
+
+<h3>Tuning</h3>
+<p>Wood structures in centrally heated environments shrink. Bolts should be snugged up every couple of months. Use <strong>"Spin Tites"</strong> or <strong>"socket-drivers"</strong> &mdash; get the <span class="dim">11 mm size</span> (7/16") for M6 hex nuts.</p>
+
+<h3>Tension Members</h3>
+<p>Two pairs of cables with turnbuckles go in the lowest rectangle of each side frame to resist stresses from loading on the back. Replace the 2 lower 65 mm bolts (2 1/2") in each frame with <strong>100 mm eyebolts</strong> (4"). Just above these, drill &amp; counterbore holes for <strong>65 mm eyebolts</strong> (2 1/2"). Open the eyes to admit turnbuckles &amp; cable loops. Make the cable loops with electric split bolts.</p>
+
+<figure class="photo">
+  <img src="superchair-5.png" alt="Detail of tension members and hinge area">
+  <figcaption>Page 90 &mdash; Detail of the tension member X-cables, split bolt connections, and seat/back hinge area</figcaption>
+</figure>
+
+<hr>
+
+<!-- SEAT & BACK -->
+<h2>Seat &amp; Back</h2>
+
+<p>Get hardboard that's smooth on both sides. Cut to size &amp; nip <span class="dim">19 mm</span> (3/4") off the corners at a 45&deg; angle. Use the fine side of the rasp to smooth saw marks from edges. Lay out, drill &amp; countersink with care. Clamp &amp; gang-drill the seat panels together &amp; the back panels together; the lamp panel has to be done separately.</p>
+
+<figure class="drawing">
+  <img src="superchair-8.png" alt="Seat and back panel dimension drawings, plus plate, strap, and leg details">
+  <figcaption>Page 89 &mdash; Seat &amp; back panel dimensions, plus plate, loop strap, and leg details</figcaption>
+</figure>
+
+<div class="dim-card">
+  <h4>Back Panels (2)</h4>
+  <div class="size">35.6 &times; 40 &times; 90.2 cm</div>
+  <div class="imperial">(14" &times; 15 3/4" &times; 35 1/2") &mdash; Hardboard, smooth both sides</div>
+  <p style="font-size:0.88rem; margin-top:0.5rem;">Hole spacing from right edge: 22.9 cm, 13.3 cm, 8.3 cm, 1.9 cm</p>
+</div>
+
+<div class="dim-card">
+  <h4>Seat Panels (2)</h4>
+  <div class="size">35.6 &times; 40 &times; 148 cm</div>
+  <div class="imperial">(14" &times; 15 3/4" &times; 58 1/4") &mdash; Hardboard, smooth both sides</div>
+  <p style="font-size:0.88rem; margin-top:0.5rem;">Hole spacing from right edge: 22.9 cm, 22.9 cm, 19.7 cm, 1.9 cm<br>
+  Bottom edge: 31.8 cm, 3.2 cm &bull; Left end: 31.8 cm, 31.1 cm<br>
+  Corner nip: 19 mm at 45&deg; &bull; Edge margin: 4.4 cm &bull; Hinge offset: 4.4 cm / 1.9 cm</p>
+</div>
+
+<div class="dim-card">
+  <h4>Plate (2)</h4>
+  <div class="size">6 &times; 32 &times; 89 mm &mdash; Aluminium</div>
+  <div class="imperial">(1/4" &times; 1 1/4" &times; 3 1/2")</div>
+  <p style="font-size:0.88rem; margin-top:0.3rem;">Two 8 mm holes (5/16"), 50 mm apart, 19 mm from edges</p>
+</div>
+
+<div class="dim-card">
+  <h4>Loop Strap (2)</h4>
+  <div class="size">38 mm wide leather</div>
+  <div class="imperial">(1 1/2") &mdash; heavy natural cowhide</div>
+</div>
+
+<div class="dim-card">
+  <h4>Leg &mdash; Bent Aluminium Rod</h4>
+  <div class="size">13 mm diameter &bull; 78.1 cm overall &bull; 57.2 cm bent section</div>
+  <div class="imperial">(1/2" &times; 30 3/4" overall &times; 22 1/2" bent)</div>
+</div>
+
+<h3>Bending the Leg</h3>
+<p>Use <strong>13 mm Reynolds soft aluminium rod</strong> (1/2"). The vise &amp; scrap-pipe lever slipped over the free end works well. If this is your first time bending, start by marking a scrap with reference lines <span class="dim">2.5 cm apart</span>, then bend gently to get the feel of it. Insert legs in <span class="dim">13 mm holes</span> in the upper 2x2 on the seat back. Retain with a shaft collar on each side.</p>
+
+<h3>Plate &amp; Loop Strap</h3>
+<p>The plate is <span class="dim">6 &times; 32 &times; 89 mm</span> aluminium with two 8 mm holes for the bolts retaining the strap. Cut with a metal blade in a hacksaw. The strap is made from heavy (not thin &amp; stretchy) <strong>natural cowhide belts, 38 mm wide</strong>. Sandwich clamp them between two scraps of plywood to drill the holes &mdash; more accurate than layout on the leather &amp; punching.</p>
+
+<hr>
+
+<!-- MATERIALS REFERENCE -->
+<h2>Materials Reference (Microhouse/Matrix, p. 84)</h2>
+
+<div class="note">
+  <strong>Note:</strong> This materials list is from page 84, the tail end of the preceding Microhouse/Matrix section. The Superchair's own materials (2x2 lumber, bolts, hardboard panels, aluminium rod, etc.) are described in the construction instructions above.
+</div>
+
+<h3>Cut Parts</h3>
+<table>
+  <thead><tr><th>Qty</th><th>Size (metric)</th><th>Use</th></tr></thead>
+  <tbody>
+    <tr><td>27</td><td>25 mm &times; 315 cm galv. pipe</td><td>Matrix</td></tr>
+    <tr><td>2</td><td>25 mm &times; 168 cm galv. pipe</td><td>Awning</td></tr>
+    <tr><td>4</td><td>18 mm &times; 61 &times; 244 cm</td><td>Decks (pallets)</td></tr>
+    <tr><td>4</td><td>18 mm &times; 122 &times; 244 cm</td><td>Sleeping volume</td></tr>
+    <tr><td>2</td><td>18 mm &times; 118 &times; 122 cm</td><td>Sleeping volume</td></tr>
+    <tr><td>1</td><td>18 mm &times; 107 &times; 107 cm</td><td>Lg. hatch cover</td></tr>
+    <tr><td>1</td><td>18 mm &times; 61 &times; 61 cm</td><td>Sm. hatch cover</td></tr>
+    <tr><td>18</td><td>18 mm &times; 29 &times; 29 cm</td><td>Pads</td></tr>
+    <tr><td>1</td><td>18 mm &times; 61 &times; 107 cm</td><td>Cooking cab (top)</td></tr>
+    <tr><td>2</td><td>18 mm &times; 61 &times; 105 cm</td><td>Cooking cab (sides)</td></tr>
+    <tr><td>1</td><td>18 mm &times; 61 &times; 103 cm</td><td>Cooking cab (bot.)</td></tr>
+    <tr><td>1</td><td>18 mm &times; 23 &times; 103 cm</td><td>Cooking cab (shelf)</td></tr>
+    <tr><td>1</td><td>18 mm &times; 53 &times; 103 cm</td><td>Cooking cab (shelf)</td></tr>
+    <tr><td>3</td><td>18 mm &times; 36 &times; 107 cm</td><td>Cooking cab (door)</td></tr>
+    <tr><td>1</td><td>18 mm &times; 61 &times; 122 cm</td><td>Table</td></tr>
+    <tr><td>1</td><td>6 mm &times; 107 &times; 107 cm</td><td>Cooking cab (back)</td></tr>
+    <tr><td>12</td><td>38 &times; 89 mm &times; 244 cm (2&times;4)</td><td>Beams (deck)</td></tr>
+    <tr><td>5</td><td>38 &times; 89 mm &times; 168 cm (2&times;4)</td><td>Twin beams &amp; awning</td></tr>
+    <tr><td>2</td><td>38 &times; 89 mm &times; 183 cm (2&times;4)</td><td>Ladder (sides)</td></tr>
+    <tr><td>6</td><td>38 &times; 89 mm &times; 27 cm (2&times;4)</td><td>Ladder (steps)</td></tr>
+    <tr><td>1</td><td>38 &times; 89 mm &times; 34 cm (2&times;4)</td><td>Ladder (top)</td></tr>
+    <tr><td>28</td><td>38 &times; 38 mm &times; 15 cm (2&times;2)</td><td>Connectors</td></tr>
+    <tr><td>6</td><td>38 &times; 38 mm &times; 12.4 cm (2&times;2)</td><td>Clamp blocks</td></tr>
+  </tbody>
+</table>
+
+<h3>Hardware</h3>
+<table>
+  <thead><tr><th>Qty</th><th>Description (metric)</th><th>Use</th></tr></thead>
+  <tbody>
+    <tr><td>9</td><td>M25 &times; 46 cm threaded rod</td><td>Leveling screws</td></tr>
+    <tr><td>2</td><td>M25 &times; 91 cm threaded rod</td><td>Awning support</td></tr>
+    <tr><td>36</td><td>M6 &times; 100 mm flathead bolts</td><td>Plywood to 2&times;4's</td></tr>
+    <tr><td>24</td><td>M6 &times; 125 mm flathead bolts</td><td>Decks to Matrix</td></tr>
+    <tr><td>32</td><td>M6 &times; 25 mm hex head bolts</td><td>Stand-offs</td></tr>
+    <tr><td>84</td><td>M6 &times; 50 mm flathead bolts</td><td>Connectors</td></tr>
+    <tr><td>32</td><td>Elec. conduit stand-offs</td><td>Decks &amp; tension</td></tr>
+    <tr><td>8</td><td>M6 &times; 12 mm hex head bolts</td><td>Tension members</td></tr>
+    <tr><td>8</td><td>M6 &times; 50 mm eyebolts</td><td>Tension members</td></tr>
+    <tr><td>4</td><td>M6 &times; 150 mm turnbuckles</td><td>Tension members</td></tr>
+    <tr><td>9.1 m</td><td>3 mm wire cable</td><td>Tension members</td></tr>
+    <tr><td>8</td><td>Smallest elec. split bolts</td><td>Tension members</td></tr>
+    <tr><td>11</td><td>25 mm hex nuts (+ washers)</td><td>Leveling screws</td></tr>
+    <tr><td>3</td><td>19 mm &times; 107 cm piano hinges</td><td>Cooking cab door</td></tr>
+    <tr><td>8</td><td>Magnetic catches</td><td>Cooking cab door</td></tr>
+    <tr><td>5</td><td>50 mm backflap hinges</td><td>Hatch covers</td></tr>
+  </tbody>
+</table>
+
+<h3>Miscellaneous</h3>
+<ul class="misc">
+  <li>38 mm flathead wood screws</li>
+  <li>50 mm sheet-metal screws</li>
+  <li>Waterproof glue</li>
+  <li>122 &times; 244 cm hemmed canvas</li>
+  <li>3 &times; 13 mm closed-cell self-stick foam</li>
+  <li>Large clothesline screw hooks</li>
+</ul>
+
+<div class="note">
+  <strong>Note:</strong> All metal hardware must be plated bright to withstand sun, rain &amp; temperature changes.
+</div>
+
+<h3>Alternative Joint Fittings for Pipe</h3>
+<p>McMaster-Carr Supply Co. catalog No. 79, p. 41 &mdash; item (L) #4698Y69 (for 25 mm / 1" pipe). A three-way symmetrical joint cast of aircraft-quality aluminium alloy. Two set screws per pipe, each fitting rated at more than a ton of holding power.</p>
+
+<hr>
+
+<footer>
+  <p>Source: Ken Isaacs, <em>How to Build Your Own Living Structures</em>, Harmony Books, 1974. Pages 84&ndash;90.<br>
+  <a href="https://archive.org/details/How.To.Build.Your.Own.Living.Structures.1974.Ken.Isaacs" target="_blank">View on Internet Archive</a></p>
+</footer>
+
+</body>
+</html>
